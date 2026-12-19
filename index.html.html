@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRPG WORLD — 모험가들의 세계</title>
+<style>
+:root{--bg:#111820;--panel:#1b2731;--panel2:#23323e;--gold:#d8b879;--gold2:#f0d9a7;--ink:#eee7d8;--muted:#a9b2b8;--line:#40505b;--green:#8eb99b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#354451 0,#18232d 45%,#10171e 100%);color:var(--ink);font-family:Georgia,"Noto Serif KR",serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #8b744e;background:linear-gradient(#d7bd8a,#b99b66);color:#211d16;padding:11px 16px;border-radius:9px;font-weight:700}button:hover{filter:brightness(1.08)}button.secondary{background:#273743;color:var(--ink);border-color:#586a76}button.ghost{background:transparent;color:var(--gold2);border-color:#756448}
+input,select,textarea{width:100%;background:#111a22;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{font-size:25px;letter-spacing:2px;color:var(--gold2);font-weight:bold}.brand small{display:block;font:11px Arial,sans-serif;letter-spacing:4px;color:var(--muted);margin-top:5px}.pill{font:12px Arial,sans-serif;border:1px solid #58745f;color:#b4d2b9;padding:6px 10px;border-radius:20px}
+.hero{margin:22px 0;border:1px solid #66583e;border-radius:16px;min-height:205px;padding:30px;background:linear-gradient(90deg,rgba(12,19,25,.95),rgba(12,19,25,.62)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80') center/cover;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:3px}.hero h1{font-size:clamp(28px,5vw,46px);margin:10px 0}.hero p{color:#d0d1cc;margin:0;max-width:560px;line-height:1.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#202d37;color:var(--muted);border:1px solid var(--line)}.tab.active{background:#d1b47e;color:#201b13;border-color:#e8d2a7}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#202d37,#18232c);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 12px 28px #0002}.span7{grid-column:span 7}.span5{grid-column:span 5}.span12{grid-column:span 12}.card h2,.card h3{margin:0 0 14px;color:var(--gold2)}.muted{color:var(--muted);font:13px Arial,sans-serif;line-height:1.6}.field{margin:12px 0}.field label{display:block;color:#c6cdd0;font:12px Arial,sans-serif;margin-bottom:7px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.roomcode{font-size:30px;letter-spacing:5px;color:var(--gold2);margin:12px 0}.list{display:flex;flex-direction:column;gap:8px}.member{display:flex;justify-content:space-between;padding:10px;background:#111a22;border:1px solid #33434e;border-radius:8px}.tag{font:11px Arial,sans-serif;color:#c9d5d8;border:1px solid #52636e;border-radius:20px;padding:4px 8px}.dice-result{text-align:center;padding:24px;background:#111a22;border:1px solid #53616a;border-radius:12px;margin-top:14px}.dice-result strong{display:block;font-size:54px;color:var(--gold2);margin:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#111a22;border:1px solid #33434e;border-radius:8px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:var(--gold2)}.chatlog{height:190px;overflow:auto;background:#101820;border:1px solid #34444e;border-radius:8px;padding:10px;font:13px Arial,sans-serif}.chatline{padding:5px 0;border-bottom:1px solid #26343d}.hidden{display:none!important}.notice{padding:12px;border-left:3px solid var(--gold);background:#302c24;color:#e6d9bd;border-radius:4px;font:12px Arial,sans-serif;line-height:1.6}.footer{text-align:center;color:#7e8b92;font:11px Arial,sans-serif;padding:30px 0}
+@media(max-width:720px){.wrap{padding:15px}.span7,.span5{grid-column:span 12}.top{align-items:flex-start}.brand{font-size:20px}.hero{padding:22px}.row.stack{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">⚔ TRPG WORLD<small>ADVENTURE BEGINS HERE</small></div><span class="pill">FANTASY TABLETOP</span></header>
+<section class="hero"><div class="eyebrow">THE WORLD AWAITS</div><h1>새로운 전설을 시작하라.</h1><p>동료들과 파티를 만들고, 미지의 왕국을 탐험하고, 주사위의 운명에 도전하세요.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="lobby">모험 로비</button><button class="tab" data-tab="character">캐릭터</button><button class="tab" data-tab="dice">주사위</button><button class="tab" data-tab="gm">GM 도구</button><button class="tab" data-tab="chat">테이블 채팅</button>
+</nav>
+<main>
+<section id="lobby" class="panel">
+<div class="grid">
+<div class="card span7"><h2>✦ 모험 방 만들기</h2><p class="muted">새로운 세션을 열고 친구들에게 방 코드를 알려주세요.</p>
+<div class="field"><label>모험 이름</label><input id="roomName" value="에메랄드 왕국의 비밀"></div>
+<div class="field"><label>당신의 닉네임</label><input id="hostName" value="방장"></div>
+<button id="createRoom">새로운 방 만들기</button>
+<div id="createdRoom" class="hidden"><hr style="border-color:#40505b;margin:18px 0"><div class="muted">방 초대 코드</div><div class="roomcode" id="roomCode">—</div><button class="secondary" id="copyCode">코드 복사</button><p class="muted" id="roomTitle"></p></div>
+</div>
+<div class="card span5"><h2>✧ 친구의 방 참가</h2><p class="muted">방장에게 받은 코드를 입력하세요.</p><div class="field"><label>초대 코드</label><input id="joinCode" placeholder="예: A7K2Q9" maxlength="6"></div><div class="field"><label>닉네임</label><input id="joinName" placeholder="모험가 이름"></div><button class="secondary" id="joinRoom">참가하기</button><p class="muted" id="joinMessage"></p></div>
+<div class="card span12"><h3>현재 테이블</h3><div class="muted" id="tableStatus">아직 참여 중인 방이 없습니다. 방을 만들거나 초대 코드를 입력하세요.</div><div class="list" id="members" style="margin-top:12px"></div><div class="notice" style="margin-top:14px">안내: 지금 버전은 브라우저에서 작동하는 시제품입니다. 실제로 서로 다른 기기에서 접속하려면 온라인 서버와 데이터베이스 연결이 추가로 필요합니다.</div></div>
+</div></section>
+<section id="character" class="panel hidden"><div class="grid"><div class="card span7"><h2>✦ 모험가 등록</h2><div class="field"><label>캐릭터 이름</label><input id="charName" placeholder="이름을 입력하세요"></div><div class="field"><label>종족</label><select id="race"><option>인간</option><option>엘프</option><option>드워프</option><option>하플링</option><option>수인</option></select></div><div class="field"><label>직업</label><select id="job"><option>전사</option><option>마법사</option><option>궁수</option><option>성직자</option><option>도적</option></select></div><button id="saveChar">캐릭터 저장</button><p id="charMessage" class="muted"></p></div><div class="card span5"><h3>기본 능력치</h3><div class="stats"><div class="stat">힘<b>12</b></div><div class="stat">민첩<b>10</b></div><div class="stat">지능<b>10</b></div><div class="stat">체력<b>12</b></div><div class="stat">정신<b>10</b></div><div class="stat">행운<b>8</b></div></div><p class="muted">기본 예시 능력치입니다. 캠페인 규칙에 따라 GM이 조정할 수 있습니다.</p></div></div></section>
+<section id="dice" class="panel hidden"><div class="card"><h2>🎲 운명의 주사위</h2><p class="muted">주사위를 선택하고 굴려 판정 결과를 확인하세요.</p><div class="row stack"><select id="dieType"><option value="4">D4</option><option value="6">D6</option><option value="8">D8</option><option value="10">D10</option><option value="12">D12</option><option value="20" selected>D20</option><option value="100">D100</option></select><input id="modifier" type="number" value="0" aria-label="보정치" placeholder="보정치"></div><div class="dice-result"><span class="muted">ROLL RESULT</span><strong id="rollResult">?</strong><span id="rollDetail" class="muted">주사위를 굴려보세요.</span></div><button id="rollDice" style="margin-top:14px">주사위 굴리기</button></div></section>
+<section id="gm" class="panel hidden"><div class="grid"><div class="card span7"><h2>♜ GM 도구</h2><div class="field"><label>이벤트 / 상황 기록</label><textarea id="gmNote" rows="4" placeholder="예: 숲속에서 낯선 발자국을 발견했다..."></textarea></div><button id="addEvent">테이블 로그에 기록</button><p class="muted">GM이 장면과 판정 결과를 기록하는 공간입니다.</p></div><div class="card span5"><h3>빠른 판정 가이드</h3><div class="list"><div class="member">쉬움 <b>DC 8</b></div><div class="member">보통 <b>DC 12</b></div><div class="member">어려움 <b>DC 16</b></div><div class="member">매우 어려움 <b>DC 20</b></div></div></div><div class="card span12"><h3>세션 로그</h3><div id="eventLog" class="chatlog">아직 기록이 없습니다.</div></div></div></section>
+<section id="chat" class="panel hidden"><div class="card"><h2>☽ 테이블 채팅</h2><div id="chatLog" class="chatlog"></div><div class="row" style="margin-top:10px"><input id="chatName" placeholder="닉네임" value="모험가"><input id="chatInput" placeholder="메시지를 입력하세요"></div><button id="sendChat" style="margin-top:10px">메시지 보내기</button><p class="muted">현재 채팅은 이 브라우저 안에서만 보이는 시제품입니다.</p></div></section>
+</main><div class="footer">TRPG WORLD · CREATE YOUR OWN LEGEND</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let activeRoom=null,members=[],events=[];
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')}));
+function renderMembers(){ $('members').innerHTML=members.map((m,i)=>`<div class="member"><span>♙ ${escapeHtml(m)}</span><span class="tag">${i===0?'방장':'플레이어'}</span></div>`).join('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('createRoom').onclick=()=>{let n=$('roomName').value.trim(),h=$('hostName').value.trim();if(!n||!h)return alert('방 이름과 닉네임을 입력하세요.');activeRoom=Math.random().toString(36).slice(2,8).toUpperCase();members=[h];$('roomCode').textContent=activeRoom;$('roomTitle').textContent=n;$('createdRoom').classList.remove('hidden');$('tableStatus').textContent=`${n} · 코드 ${activeRoom}`;renderMembers();};
+$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(activeRoom);$('copyCode').textContent='복사 완료!';}catch(e){alert('초대 코드: '+activeRoom)}};
+$('joinRoom').onclick=()=>{let c=$('joinCode').value.trim().toUpperCase(),n=$('joinName').value.trim();if(!c||!n)return $('joinMessage').textContent='코드와 닉네임을 입력하세요.';if(!activeRoom||c!==activeRoom)return $('joinMessage').textContent='이 시제품에서는 같은 브라우저에서 만든 방 코드만 인식합니다.';if(members.includes(n))return $('joinMessage').textContent='이미 참가한 닉네임입니다.';members.push(n);renderMembers();$('joinMessage').textContent='참가했습니다!';};
+$('saveChar').onclick=()=>{let n=$('charName').value.trim();if(!n)return $('charMessage').textContent='캐릭터 이름을 입력하세요.';$('charMessage').textContent=`${n} · ${$('race').value} ${$('job').value} 캐릭터를 저장했습니다.`;};
+$('rollDice').onclick=()=>{let sides=Number($('dieType').value),mod=Number($('modifier').value)||0,raw=Math.floor(Math.random()*sides)+1,total=raw+mod;$('rollResult').textContent=total;$('rollDetail').textContent=`1d${sides} 결과 ${raw} ${mod>=0?'+':''}${mod} 보정 = ${total}`;};
+function addLog(target,msg){let el=$(target);if(el.textContent.includes('아직'))el.textContent='';let d=document.createElement('div');d.className='chatline';d.textContent=msg;el.appendChild(d);el.scrollTop=el.scrollHeight;}
+$('addEvent').onclick=()=>{let n=$('gmNote').value.trim();if(!n)return;addLog('eventLog',n);$('gmNote').value='';};
+$('sendChat').onclick=()=>{let n=$('chatName').value.trim()||'모험가',m=$('chatInput').value.trim();if(!m)return;addLog('chatLog',`${n}: ${m}`);$('chatInput').value='';};
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendChat').click()});
+</script>
+</body></html>
